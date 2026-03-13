@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تسجيل الدخول - مطعم المذاق الراقي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            background-image: url('http://127.0.0.1:8000/images/login_background.png'), linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            font-family: 'Tajawal', sans-serif;
+            position: relative;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            margin: auto;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .login-logo-image {
+            max-width: 80px;
+            height: auto;
+            display: block;
+            margin: 0 auto 18px;
+            filter: drop-shadow(0 2px 8px #fcb69f);
+            transition: transform 0.2s;
+        }
+        .login-logo-image:hover {
+            transform: scale(1.08) rotate(-6deg);
+        }
+
+        .login-logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #d35400;
+            margin-bottom: 28px;
+            text-align: center;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #fcb69f55;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: #d35400;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 1.5px solid #fcb69f;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 2px #fcb69f55;
+            border-color: #d35400;
+        }
+
+        .btn-orange {
+            background: linear-gradient(90deg, #d35400 0%, #fcb69f 100%);
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #fcb69f55;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-orange:hover {
+            background: linear-gradient(90deg, #b03e00 0%, #ffecd2 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .form-check-label {
+            color: #b03e00;
+            font-weight: 500;
+        }
+
+        .text-orange-600 {
+            color: #d35400 !important;
+        }
+        .text-orange-600:hover {
+            color: #b03e00 !important;
+        }
+
+        .alert-success {
+            background: linear-gradient(90deg, #fcb69f 0%, #ffecd2 100%);
+            color: #b03e00;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 576px) {
+            .glass-effect {
+                padding: 18px 6px;
+                border-radius: 12px;
+                max-width: 100%;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            }
+            .login-logo-image {
+                max-width: 54px;
+                margin-bottom: 12px;
+            }
+            .login-logo {
+                font-size: 22px;
+                margin-bottom: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
+        <div class="glass-effect w-100">
+            <img src="http://127.0.0.1:8000/images/22.svg" alt="Logo" class="login-logo-image">
+
+            <div class="login-logo">مطعم المذاق الراقي</div>
+
+            <!-- Session Status -->
+            
+            <!-- Login Form -->
+            <form method="POST" action="http://127.0.0.1:8000/login">
+                <input type="hidden" name="_token" value="CtH9iYHW3hoLTxk3IYrvhHSr9XfTUmaGcrt52V4o" autocomplete="off">
+                <div class="mb-3">
+                    <label for="email" class="form-label">📧 البريد الإلكتروني</label>
+                    <input id="email" type="email" name="email" class="form-control" value="" required autofocus>
+                                    </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">🔒 كلمة المرور</label>
+                    <input id="password" type="password" name="password" class="form-control" required>
+                                    </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" name="remember" class="form-check-input" id="remember">
+                    <label class="form-check-label" for="remember">تذكرني</label>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <a href="http://127.0.0.1:8000/forgot-password" class="text-decoration-none text-muted small">نسيت كلمة المرور؟</a>
+                                    </div>
+
+                <button type="submit" class="btn btn-orange w-100">تسجيل الدخول</button>
+                <div class="text-center mt-4">
+                    <p class="text-sm text-gray-600">
+                        ليس لديك حساب؟
+                        <a href="http://127.0.0.1:8000/register" class="text-orange-600 hover:underline font-bold">
+                            أنشئ حساب الآن
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
